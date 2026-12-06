@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ScamShield - Intelligent digital threat detection and analysis.">
+
+    <title>ScamShield | Threat Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- Technical Background Header -->
+        <div class="code-strip">
+            01010011 01000011 01000001 01001101
+            01010011 01001000 01001001 01000101
+            01001100 01000100 // THREAT INTELLIGENCE
+        </div>
+
+
+        <!-- Navigation -->
+        <header class="navbar">
+
+            <div class="logo">
+                <span class="logo-symbol">✦</span>
+                ScamShield
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home">Platform</a>
+                <a href="#scanner">Scanner</a>
+                <a href="#intelligence">Intelligence</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <a href="#scanner" class="nav-button">
+                Start Analysis
+            </a>
+
+        </header>
+
+
+        <!-- Hero -->
+        <main>
+
+            <section class="hero" id="home">
+
+                <div class="hero-label">
+                    DIGITAL THREAT INTELLIGENCE PLATFORM
+                </div>
+
+                <h1>
+                    See the threat <span>before</span><br>
+                    it reaches you.
+                </h1>
+
+                <p>
+                    Advanced analysis of suspicious links, messages
+                    and emails through intelligent threat detection,
+                    behavioral indicators and explainable risk scoring.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#scanner" class="primary-button">
+                        Analyze a Threat
+                    </a>
+
+                    <a href="#intelligence" class="secondary-button">
+                        Explore Platform
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Dashboard Preview -->
+            <section class="dashboard" id="intelligence">
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+
+                    <div class="sidebar-brand">
+                        <span>✦</span> ScamShield
+                    </div>
+
+                    <div class="sidebar-heading">
+                        WORKSPACE
+                    </div>
+
+                    <a href="#intelligence" class="sidebar-link active">
+                        Overview
+                    </a>
+
+                    <a href="#scanner" class="sidebar-link">
+                        Threat Scanner
+                    </a>
+
+                    <a href="#intelligence" class="sidebar-link">
+                        Threat Intelligence
+                    </a>
+
+                    <a href="#intelligence" class="sidebar-link">
+                        Analysis Reports
+                    </a>
+
+                    <div class="sidebar-heading">
+                        ANALYSIS MODULES
+                    </div>
+
+                    <a href="#scanner" class="sidebar-link">
+                        URL Analysis
+                    </a>
+
+                    <a href="#scanner" class="sidebar-link">
+                        Message Analysis
+                    </a>
+
+                    <a href="#scanner" class="sidebar-link">
+                        Email Analysis
+                    </a>
+
+                    <div class="sidebar-bottom">
+                        <span>SCAMSHIELD</span>
+                        <small>THREAT INTELLIGENCE</small>
+                    </div>
+
+                </aside>
+
+
+                <!-- Main Dashboard -->
+                <div class="dashboard-main">
+
+                    <div class="dashboard-top">
+
+                        <div>
+                            <span class="dashboard-label">
+                                SECURITY CONSOLE
+                            </span>
+
+                            <h2>Threat Overview</h2>
+                        </div>
+
+                        <div class="console-status">
+                            <span class="status-dot"></span>
+                            DEMO DASHBOARD
+                        </div>
+
+                    </div>
+
+
+                   <!-- Metrics -->
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <span>SCANS PERFORMED</span>
+        <h3 id="totalScans">0</h3>
+        <small>Live scan data</small>
+    </div>
+
+    <div class="metric-card">
+        <span>HIGH RISK</span>
+        <h3 class="danger-text" id="highRisk">0</h3>
+        <small>Live scan data</small>
+    </div>
+
+    <div class="metric-card">
+        <span>SUSPICIOUS</span>
+        <h3 class="warning-text" id="suspicious">0</h3>
+        <small>Live scan data</small>
+    </div>
+
+    <div class="metric-card">
+        <span>LOW RISK</span>
+        <h3 class="success-text" id="lowRisk">0</h3>
+        <small>Live scan data</small>
+    </div>
+
+</div>
+
+                    <!-- Analysis Table -->
+                    <div class="analysis-panel">
+
+                        <div class="panel-heading">
+                            <h3>Recent Threat Analysis</h3>
+                            <span>LIVE SCAN RECORDS</span>
+                        </div>
+
+                        <div class="table-container">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>TYPE</th>
+                                        <th>THREAT INDICATOR</th>
+                                        <th>SEVERITY</th>
+                                        <th>STATUS</th>
+                                    </tr>
+                                </thead>
+
+                               <tbody id="recentAnalysisBody">
+
+    <tr>
+        <td colspan="4">No scans performed yet.</td>
+    </tr>
+
+</tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Threat Categories -->
+                    <div class="threat-panel">
+
+                        <div class="panel-heading">
+                            <h3>Threat Categories</h3>
+                            <span>DETECTION MODULES</span>
+                        </div>
+
+                        <div class="threat-list">
+
+                            <div class="threat-item">
+                                <span>Phishing</span>
+                                <span class="threat-indicator"></span>
+                            </div>
+
+                            <div class="threat-item">
+                                <span>Social Engineering</span>
+                                <span class="threat-indicator"></span>
+                            </div>
+
+                            <div class="threat-item">
+                                <span>Domain Impersonation</span>
+                                <span class="threat-indicator"></span>
+                            </div>
+
+                            <div class="threat-item">
+                                <span>Financial Fraud</span>
+                                <span class="threat-indicator"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Actual Scanner -->
+            <section class="scanner-section" id="scanner">
+
+                <div class="section-label">
+                    ANALYSIS WORKBENCH
+                </div>
+
+                <h2>Investigate suspicious content.</h2>
+
+                <p>
+                    Submit a URL, message or email to begin
+                    a detailed threat assessment.
+                </p>
+
+
+                <div class="scanner-card">
+
+                    <div class="scan-tabs">
+
+                        <button class="scan-tab active" data-type="url">
+                            URL
+                        </button>
+
+                        <button class="scan-tab" data-type="message">
+                            MESSAGE
+                        </button>
+
+                        <button class="scan-tab" data-type="email">
+                            EMAIL
+                        </button>
+
+                    </div>
+
+
+                    <label for="userInput">
+                        SUBMITTED CONTENT
+                    </label>
+
+                    <textarea
+                        id="userInput"
+                        placeholder="Paste a suspicious URL for analysis..."
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span>CONTENT ANALYSIS</span>
+                        <span id="characterCount">0 characters</span>
+                    </div>
+
+                    <button class="scan-button" id="scanButton">
+                        Initiate Threat Analysis
+                    </button>
+
+                    <div class="privacy-note">
+                        No account required. Content is not stored by default.
+                    </div>
+
+                </div>
+
+
+                <!-- Analysis Results -->
+                <div class="results-card" id="resultsCard">
+
+                    <div class="empty-results">
+
+                        <span class="result-icon">✦</span>
+
+                        <h3>Awaiting Analysis</h3>
+
+                        <p>
+                            Threat intelligence findings and
+                            evidence will appear here after scanning.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- About -->
+            <section class="about-section" id="about">
+
+                <div class="section-label">
+                    OUR APPROACH
+                </div>
+
+                <h2>Security through understanding.</h2>
+
+                <p>
+                    ScamShield combines rule-based detection,
+                    threat intelligence and contextual AI analysis
+                    to identify suspicious digital activity.
+
+                    Every threat assessment aims to explain not
+                    only what was detected, but why it matters.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <div class="logo">
+                <span class="logo-symbol">✦</span>
+                ScamShield
+            </div>
+
+            <p>
+                Detect. Analyze. Protect.
+            </p>
+
+            <small>
+                © 2026 ScamShield | Digital Threat Intelligence
+            </small>
+
+        </footer>
+
+    </div>
+
+    <script src="config.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,919 @@
+
+/* =========================================
+   SCAMSHIELD | THREAT INTELLIGENCE PLATFORM
+   ========================================= */
+
+/* 1. DESIGN SYSTEM */
+
+
+:root {
+    --bg: #07131F;
+    --surface: #0D1C2B;
+    --surface-2: #102235;
+    --surface-3: #172D42;
+
+    --border: rgba(120, 170, 210, 0.17);
+
+    --cyan: #4DA3FF;
+    --cyan-soft: #A5D8FF;
+
+    --text: #E8F2FA;
+    --muted: #91A6B9;
+
+    --red: #FF646E;
+    --amber: #F5B95C;
+    --green: #43D9A0;
+}
+
+
+
+/* 2. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.app-shell {
+    max-width: 1600px;
+    margin: auto;
+    overflow: hidden;
+}
+
+
+/* 3. BINARY CODE HEADER */
+
+.code-strip {
+    height: 48px;
+    padding: 9px 20px;
+
+    overflow: hidden;
+    white-space: nowrap;
+
+    color: rgba(39, 224, 208, 0.32);
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    background:
+        linear-gradient(90deg,
+            #102A46,
+            #064c53,
+            #0A192B);
+
+    border-bottom: 1px solid rgba(39, 224, 208, 0.2);
+}
+
+
+/* 4. NAVIGATION */
+
+.navbar {
+    min-height: 70px;
+    padding: 0 6%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(5, 17, 25, 0.96);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.logo-symbol {
+    color: var(--cyan);
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 12px;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: var(--cyan);
+}
+
+.nav-button {
+    padding: 9px 17px;
+
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--cyan);
+    color: #06131b;
+}
+
+
+/* 5. HERO SECTION */
+
+.hero {
+    position: relative;
+    padding: 100px 20px 85px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(77, 163, 255, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(
+            120deg,
+            #071923,
+            #0b2530,
+            #071923
+        );
+}
+
+.hero-label,
+.section-label {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.hero h1 {
+    margin: 22px 0;
+
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+    font-style: italic;
+}
+
+.hero > p {
+    max-width: 620px;
+    margin: auto;
+
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 11px 21px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: var(--cyan);
+    color: #06131b;
+}
+
+.primary-button:hover {
+    background: var(--cyan-soft);
+    box-shadow: 0 0 22px rgba(39, 224, 208, 0.2);
+}
+
+.secondary-button {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    border-color: var(--cyan);
+}
+
+
+/* 6. DASHBOARD LAYOUT */
+
+.dashboard {
+    width: 92%;
+    max-width: 1350px;
+    min-height: 540px;
+
+    margin: 0 auto 100px;
+
+    display: grid;
+    grid-template-columns: 195px 1fr;
+
+    background: #07151f;
+    border: 1px solid rgba(77, 163, 255, 0.3);
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(39, 224, 208, 0.04);
+}
+
+
+/* 7. SIDEBAR */
+
+.sidebar {
+    position: relative;
+    padding: 22px 13px;
+
+    background: #091923;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-brand {
+    padding: 0 8px 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-brand span {
+    color: var(--cyan);
+    margin-right: 5px;
+}
+
+.sidebar-heading {
+    margin: 20px 8px 10px;
+
+    color: #637d89;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.sidebar-link {
+    display: block;
+
+    padding: 9px 10px;
+    margin: 4px 0;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    color: #9bb0b8;
+    font-size: 11px;
+
+    transition: 0.25s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: rgba(39, 224, 208, 0.08);
+    border-color: rgba(39, 224, 208, 0.22);
+    color: var(--cyan);
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 21px;
+
+    display: flex;
+    flex-direction: column;
+
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom small {
+    color: #607985;
+    font-size: 8px;
+}
+
+
+/* 8. DASHBOARD MAIN */
+
+.dashboard-main {
+    min-width: 0;
+    padding: 25px;
+}
+
+.dashboard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.dashboard-label {
+    color: #77929e;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.dashboard-top h2 {
+    margin-top: 5px;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.console-status {
+    color: var(--cyan);
+    font-family: monospace;
+    font-size: 9px;
+}
+
+
+/* 9. METRIC CARDS */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.metric-card {
+    padding: 15px 12px;
+
+    background: #0d202b;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.metric-card > span {
+    color: #91a8b2;
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 0.5px;
+}
+
+.metric-card h3 {
+    margin: 9px 0 3px;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.metric-card small {
+    color: #607985;
+    font-size: 9px;
+}
+
+.danger-text {
+    color: var(--red) !important;
+}
+
+.warning-text {
+    color: var(--amber) !important;
+}
+
+.success-text {
+    color: var(--green) !important;
+}
+
+
+/* 10. ANALYSIS TABLE */
+
+.analysis-panel,
+.threat-panel {
+    margin-bottom: 18px;
+
+    background: #0b1c27;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-heading h3 {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.panel-heading span {
+    color: #6d8994;
+    font-family: monospace;
+    font-size: 8px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 15px;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(116, 180, 194, 0.08);
+}
+
+th {
+    color: #6d8994;
+    font-family: monospace;
+    font-size: 8px;
+    font-weight: 500;
+}
+
+td {
+    color: #a9bdc5;
+    font-size: 10px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 11. THREAT CATEGORIES */
+
+.threat-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+
+    background: var(--border);
+}
+
+.threat-item {
+    padding: 14px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #0b1c27;
+    color: #a9bdc5;
+    font-size: 11px;
+}
+
+.threat-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+
+    background: var(--cyan);
+    box-shadow: 0 0 8px rgba(39, 224, 208, 0.5);
+}
+
+
+/* 12. SCANNER SECTION */
+
+.scanner-section {
+    padding: 90px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(77, 163, 255, 0.10),
+            transparent 65%
+        );
+}
+
+.scanner-section > .section-label,
+.scanner-section > h2,
+.scanner-section > p {
+    display: block;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.scanner-section h2 {
+    margin-top: 12px;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.scanner-section > p {
+    margin-top: 10px;
+    margin-bottom: 30px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.scanner-card {
+    max-width: 760px;
+    margin: auto;
+    padding: 25px;
+
+    background: #0b1c27;
+    border: 1px solid rgba(39, 224, 208, 0.22);
+    border-radius: 8px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+
+/* SCAN TABS */
+
+.scan-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.scan-tab {
+    padding: 9px 19px;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    font-family: monospace;
+    font-size: 10px;
+
+    transition: 0.25s;
+}
+
+.scan-tab.active,
+.scan-tab:hover {
+    background: rgba(39, 224, 208, 0.1);
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+
+/* SCAN INPUT */
+
+.scanner-card label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #a9bdc5;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 155px;
+    padding: 15px;
+
+    background: #06131b;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    outline: none;
+    resize: vertical;
+    font-size: 13px;
+}
+
+textarea:focus {
+    border-color: var(--cyan);
+}
+
+textarea::placeholder {
+    color: #607985;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 10px;
+
+    color: #718a94;
+    font-family: monospace;
+    font-size: 9px;
+}
+
+
+/* ANALYZE BUTTON */
+
+.scan-button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+
+    background: var(--cyan);
+    color: #06131b;
+
+    border: none;
+    border-radius: 3px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    transition: 0.3s;
+}
+
+.scan-button:hover {
+    background: var(--cyan-soft);
+    box-shadow: 0 0 20px rgba(39, 224, 208, 0.2);
+}
+
+.privacy-note {
+    margin-top: 15px;
+    color: #718a94;
+    text-align: center;
+    font-size: 10px;
+}
+
+
+/* 13. RESULTS */
+
+.results-card {
+    max-width: 760px;
+    min-height: 180px;
+
+    margin: 25px auto 0;
+    padding: 30px;
+
+    background: #0b1c27;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.empty-results {
+    text-align: center;
+}
+
+.result-icon {
+    color: var(--cyan);
+    font-size: 30px;
+}
+
+.empty-results h3 {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.empty-results p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* 14. ABOUT */
+
+.about-section {
+    max-width: 750px;
+    margin: auto;
+    padding: 90px 20px;
+
+    text-align: center;
+}
+
+.about-section h2 {
+    margin: 15px 0;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.about-section p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* 15. FOOTER */
+
+footer {
+    padding: 35px 20px;
+    text-align: center;
+
+    background: #07141d;
+    border-top: 1px solid var(--border);
+}
+
+footer .logo {
+    justify-content: center;
+}
+
+footer p,
+footer small {
+    display: block;
+    margin-top: 8px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* 16. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .dashboard {
+        grid-template-columns: 155px 1fr;
+        width: 96%;
+    }
+
+    .dashboard-main {
+        padding: 17px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 17px 5%;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 75px 18px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .dashboard {
+        display: block;
+        width: 96%;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .dashboard-main {
+        padding: 14px;
+    }
+
+    .metrics-grid {
+        gap: 8px;
+    }
+
+    .metric-card h3 {
+        font-size: 21px;
+    }
+
+    .threat-list {
+        grid-template-columns: 1fr;
+    }
+
+    .scanner-section h2 {
+        font-size: 26px;
+    }
+
+    .scanner-card {
+        padding: 17px;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+    }
+
+}
+
+.ai-loading {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+    animation: aiPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes aiPulse {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .app-shell {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-main {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analysis-panel,
+    .threat-panel {
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    #userInput,
+    #resultsCard {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
